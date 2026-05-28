@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Research Assistant | Intelligent Paper Discovery</title>
+    <meta name="description" content="AI-powered research assistant that searches arXiv and Semantic Scholar, downloads papers, and generates intelligent summaries.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=2">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                </div>
+                <span class="logo-text">AI Research Assistant</span>
+                <span class="version-badge">v2.0</span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-view="research" id="navResearch">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                    Research
+                </button>
+                <button class="nav-tab" data-view="scraper" id="navScraper">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        <path d="M2 12h20"/>
+                    </svg>
+                    Web Scraper
+                </button>
+            </nav>
+            <div class="header-stats">
+                <div class="stat-badge" id="totalPapers">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Papers</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- ========== RESEARCH VIEW ========== -->
+            <div class="view-panel active" id="researchView">
+                <!-- Hero -->
+                <section class="hero">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Intelligent</span> Research Pipeline
+                    </h1>
+                    <p class="hero-subtitle">
+                        Search arXiv &amp; Semantic Scholar → Download PDFs → Extract Text → AI Summarize
+                    </p>
+                </section>
+
+                <!-- Search Bar -->
+                <section class="search-section">
+                    <div class="search-card">
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.35-4.35"/>
+                                </svg>
+                                <input type="text" id="researchQuery" class="url-input" placeholder="Enter research topic (e.g., 'Computer Vision in Healthcare')..." autocomplete="off">
+                                <button id="clearResearchBtn" class="clear-btn" title="Clear">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="options-row">
+                            <div class="source-toggles">
+                                <label class="chip-option active" data-source="both">
+                                    <input type="radio" name="source" value="both" checked> Both Sources
+                                </label>
+                                <label class="chip-option" data-source="arxiv">
+                                    <input type="radio" name="source" value="arxiv"> arXiv
+                                </label>
+                                <label class="chip-option" data-source="semantic_scholar">
+                                    <input type="radio" name="source" value="semantic_scholar"> Semantic Scholar
+                                </label>
+                            </div>
+                            <div class="result-count-group">
+                                <label for="maxResults" class="count-label">Results:</label>
+                                <select id="maxResults" class="count-select">
+                                    <option value="5">5</option>
+                                    <option value="10" selected>10</option>
+                                    <option value="15">15</option>
+                                    <option value="20">20</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="searchBtn" class="action-btn-primary">
+                                <span class="btn-content">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="m21 21-4.35-4.35"/>
+                                    </svg>
+                                    Quick Search
+                                </span>
+                                <span class="btn-loader">
+                                    <svg class="spinner" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="none" stroke-width="4"/></svg>
+                                    Searching...
+                                </span>
+                            </button>
+                            <button id="fullPipelineBtn" class="action-btn-accent">
+                                <span class="btn-content">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                    </svg>
+                                    Full Pipeline
+                                </span>
+                                <span class="btn-loader">
+                                    <svg class="spinner" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="none" stroke-width="4"/></svg>
+                                    Processing...
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pipeline Progress -->
+                <section class="pipeline-progress" id="pipelineProgress" style="display: none;">
+                    <div class="progress-card">
+                        <div class="progress-steps">
+                            <div class="step" data-step="search"><span class="step-icon">🔍</span> Searching</div>
+                            <div class="step" data-step="download"><span class="step-icon">📥</span> Downloading</div>
+                            <div class="step" data-step="extract"><span class="step-icon">📄</span> Extracting</div>
+                            <div class="step" data-step="summarize"><span class="step-icon">🧠</span> Summarizing</div>
+                            <div class="step" data-step="store"><span class="step-icon">💾</span> Storing</div>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                    </div>
+                </section>
+
+                <!-- Stats Cards -->
+                <section class="stats-row" id="statsRow" style="display: none;">
+                    <div class="mini-stat">
+                        <span class="mini-stat-value" id="statTotal">0</span>
+                        <span class="mini-stat-label">Total Papers</span>
+                    </div>
+                    <div class="mini-stat arxiv">
+                        <span class="mini-stat-value" id="statArxiv">0</span>
+                        <span class="mini-stat-label">arXiv</span>
+                    </div>
+                    <div class="mini-stat semantic">
+                        <span class="mini-stat-value" id="statSemantic">0</span>
+                        <span class="mini-stat-label">Semantic Scholar</span>
+                    </div>
+                    <div class="mini-stat pdfs">
+                        <span class="mini-stat-value" id="statPdfs">0</span>
+                        <span class="mini-stat-label">PDFs</span>
+                    </div>
+                    <div class="mini-stat summaries">
+                        <span class="mini-stat-value" id="statSummaries">0</span>
+                        <span class="mini-stat-label">Summarized</span>
+                    </div>
+                </section>
+
+                <!-- Results -->
+                <section class="results-section" id="researchResults" style="display: none;">
+                    <div class="results-header">
+                        <h2 class="results-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                            Research Results
+                        </h2>
+                        <span class="results-count" id="resultsCount"></span>
+                    </div>
+                    <div class="papers-grid" id="papersGrid">
+                        <!-- Paper cards will be populated here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ========== SCRAPER VIEW ========== -->
+            <div class="view-panel" id="scraperView">
+                <section class="hero">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">AI-Driven</span> Universal Data Extraction
+                    </h1>
+                    <p class="hero-subtitle">
+                        Extract structured data from any website with intelligent scraping technology
+                    </p>
+                </section>
+
+                <section class="search-section">
+                    <div class="search-card">
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                                <input type="url" id="urlInput" class="url-input" placeholder="Enter website URL to scrape..." autocomplete="off">
+                                <button id="clearBtn" class="clear-btn" title="Clear">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="options-row">
+                            <label class="toggle-option">
+                                <input type="checkbox" id="dynamicToggle">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Dynamic (JavaScript)</span>
+                            </label>
+                            <label class="toggle-option">
+                                <input type="checkbox" id="autoDetect" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Auto-Detect</span>
+                            </label>
+                        </div>
+
+                        <button id="scrapeBtn" class="action-btn-primary">
+                            <span class="btn-content">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="16 3 21 3 21 8"/>
+                                    <line x1="4" y1="20" x2="21" y2="3"/>
+                                </svg>
+                                Start Scraping
+                            </span>
+                            <span class="btn-loader">
+                                <svg class="spinner" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="none" stroke-width="4"/></svg>
+                                Scraping...
+                            </span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Scraper Results -->
+                <section class="results-section" id="scraperResults" style="display: none;">
+                    <div class="results-header">
+                        <h2 class="results-title">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                            Scraped Data
+                        </h2>
+                        <div class="results-actions">
+                            <button class="icon-btn" id="copyBtn" title="Copy JSON">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="status-card" id="statusCard">
+                        <div class="status-icon success" id="statusIcon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <div class="status-info">
+                            <span class="status-text" id="statusText">Success</span>
+                            <span class="status-url" id="statusUrl"></span>
+                        </div>
+                        <div class="status-meta">
+                            <span class="meta-item" id="scraperType">dynamic</span>
+                            <span class="meta-item" id="responseTime">0.00s</span>
+                            <span class="meta-item" id="wordCount" style="display:none;">0 words</span>
+                            <span class="meta-item" id="readingTime" style="display:none;">0 min read</span>
+                        </div>
+                    </div>
+
+                    <div class="content-tabs">
+                        <button class="tab-btn active" data-tab="sections">📑 Sections</button>
+                        <button class="tab-btn" data-tab="content">📄 Flat Text</button>
+                        <button class="tab-btn" data-tab="links">🔗 Links</button>
+                        <button class="tab-btn" data-tab="raw">{ } Raw JSON</button>
+                    </div>
+
+                    <div class="tab-content" id="tabContent">
+                        <div class="tab-pane active" data-tab="sections">
+                            <div class="content-card" id="structuredContent">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                        <div class="tab-pane" data-tab="content">
+                            <div class="content-card">
+                                <h3 class="content-title" id="pageTitle">Page Title</h3>
+                                <p class="content-text" id="pageText">Extracted text content will appear here...</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane" data-tab="links">
+                            <div class="links-grid" id="linksGrid"></div>
+                        </div>
+                        <div class="tab-pane" data-tab="raw">
+                            <pre class="json-output" id="jsonOutput">{}</pre>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Paper Detail Modal -->
+        <div class="modal-overlay" id="paperModal">
+            <div class="modal-card">
+                <button class="modal-close" id="modalClose">&times;</button>
+                <div class="modal-body" id="modalBody">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="/static/script.js?v=2"></script>
+</body>
+
+</html>

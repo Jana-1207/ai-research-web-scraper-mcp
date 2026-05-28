@@ -1,0 +1,13 @@
+{
+    "mcpServers": {
+        "ai-research-assistant": {
+            "command": "d:\\mcpserver\\.venv\\Scripts\\python.exe",
+            "args": [
+                "d:\\mcpserver\\mcp_server.py"
+            ],
+            "env": {
+                "PYTHONPATH": "d:\\mcpserver"
+            }
+        }
+    }
+}
