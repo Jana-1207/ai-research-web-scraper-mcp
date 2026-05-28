@@ -325,4 +325,4 @@ Suggested contributor flow:
 
 ## License
 
-This repository is best treated as an educational and portfolio project unless you add a formal license file.
+This project is currently intended for educational and portfolio purposes only.
